@@ -1,7 +1,11 @@
+# python -m streamlit run app.py 
+# to run this app 
+
 import streamlit as st
 import os
 
-st.set_page_config(page_title="Steel Alloy Simulator", layout="wide")
+st.set_page_config(page_title="Steel Alloy Simulator", layout="wide", page_icon="⚙️")
+
 st.markdown(
     """<style>
     div[data-testid="stMetric"] {
@@ -10,6 +14,9 @@ st.markdown(
         padding: 12px;
     }
     h1 { font-weight: 700; }
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        border-radius: 12px;
+    }
     </style>""",
     unsafe_allow_html=True,
 )
@@ -21,27 +28,65 @@ ALLOYS = {
         "image": "images/plain_carbon.png",
         "properties": {"Hardness": "Low-Medium", "Ductility": "High", "Weldability": "Excellent"},
         "use": "Construction beams, rebar, general structural shapes",
+        "structure_note": "A body-centered cubic (BCC) lattice of ferrite packs atoms loosely, "
+                           "leaving room for dislocations to move easily. This is why plain carbon "
+                           "steel is soft and ductile rather than hard — the lamellar pearlite that "
+                           "forms alongside it adds some strength, but the dominant BCC ferrite keeps "
+                           "the material easy to bend, weld, and shape into structural beams.",
     },
     "HSLA steel": {
         "image": "images/hsla.png",
         "properties": {"Hardness": "Medium", "Ductility": "Medium-High", "Weldability": "Good"},
         "use": "Car body panels, chassis members, bridges",
+        "structure_note": "HSLA steel keeps the same BCC ferrite lattice as plain carbon steel, but "
+                           "tiny niobium/vanadium/titanium precipitates pin the grain boundaries during "
+                           "cooling, forcing much finer grains. Smaller grains mean more grain-boundary "
+                           "area, which blocks dislocation movement more effectively — so the metal gets "
+                           "stronger per unit weight without needing more carbon, which is exactly why "
+                           "it is used where strength-to-weight ratio matters, like car bodies.",
     },
     "Austenitic stainless (304/316)": {
         "image": "images/austenitic_stainless.png",
         "properties": {"Hardness": "Medium", "Ductility": "High", "Weldability": "Good"},
         "use": "Kitchen sinks, surgical instruments, appliances",
+        "structure_note": "Nickel and chromium stabilize the face-centered cubic (FCC) austenite "
+                           "structure even at room temperature, instead of letting it revert to BCC "
+                           "ferrite. FCC packs atoms more densely and has more slip systems, which "
+                           "gives this alloy its excellent ductility and formability. The high "
+                           "chromium content also forms a thin, continuous chromium-oxide layer on "
+                           "the surface, which is the real source of its corrosion resistance — "
+                           "exactly why it's trusted around food and in surgical settings.",
     },
     "Tool steel": {
         "image": "images/tool_steel.png",
         "properties": {"Hardness": "Very high", "Ductility": "Low", "Weldability": "Poor"},
         "use": "Drill bits, cutting tools, dies",
+        "structure_note": "Rapid quenching traps carbon atoms inside what would otherwise be a BCC "
+                           "cell, distorting it into a body-centered tetragonal (BCT) martensite "
+                           "structure. That distortion creates enormous internal strain, which is what "
+                           "makes martensite so hard — but the same strain also makes it brittle and "
+                           "difficult to weld. That trade-off (extreme hardness, low ductility) is "
+                           "exactly what you want in a cutting edge that must stay sharp under load.",
     },
     "Weathering steel (Corten)": {
         "image": "images/weathering.png",
         "properties": {"Hardness": "Low-Medium", "Ductility": "Medium", "Weldability": "Good"},
         "use": "Bridges, outdoor sculptures, unpainted structures",
+        "structure_note": "The underlying BCC ferrite-pearlite structure is the same as plain carbon "
+                           "steel, so mechanically it behaves similarly. What's different is chemical: "
+                           "small amounts of copper, chromium, and phosphorus in solid solution cause "
+                           "the surface rust layer to form a dense, adherent oxide (patina) instead of "
+                           "flaking off like ordinary rust. That self-sealing patina is why it can be "
+                           "left unpainted outdoors for decades.",
     },
+}
+
+CRYSTAL_IMAGES = {
+    "Plain carbon / structural steel": "images/crystal_bcc.png",
+    "HSLA steel": "images/crystal_bcc.png",
+    "Austenitic stainless (304/316)": "images/crystal_fcc.png",
+    "Tool steel": "images/crystal_bct.png",
+    "Weathering steel (Corten)": "images/crystal_bcc.png",
 }
 
 ALLOY_COLORS = {
@@ -83,6 +128,17 @@ with left:
     copper = st.slider("Copper (%)", 0.0, 1.0, defaults["copper"], step=0.05)
     vanadium = st.slider("Vanadium (%)", 0.0, 0.5, defaults["vanadium"], step=0.05)
 
+    total_alloying = carbon + manganese + nickel + chromium + copper + vanadium
+    iron = 100.0 - total_alloying
+
+    st.slider("Iron (%) — fills the remainder automatically", 0.0, 100.0, max(iron, 0.0), disabled=True)
+
+    if total_alloying > 100.0:
+        st.error(
+            f"These percentages add up to {total_alloying:.1f}%, which leaves no room for iron. "
+            "No real steel can exist like this — lower one or more sliders."
+        )
+
 def match_alloy(carbon, manganese, nickel, chromium, copper, vanadium):
     if chromium >= 10.5 and nickel >= 6:
         return "Austenitic stainless (304/316)"
@@ -95,24 +151,40 @@ def match_alloy(carbon, manganese, nickel, chromium, copper, vanadium):
     else:
         return "Plain carbon / structural steel"
 
-result_name = match_alloy(carbon, manganese, nickel, chromium, copper, vanadium)
-result = ALLOYS[result_name]
-
 with right:
-    color = ALLOY_COLORS[result_name]
-    st.markdown(
-        f"""<div style="background-color:{color}20; border-left:6px solid {color};
-        padding:12px 18px; border-radius:8px; margin-bottom:12px;">
-        <span style="font-size:22px; font-weight:600; color:{color};">{result_name}</span>
-        </div>""",
-        unsafe_allow_html=True,
-    )
-    st.markdown(f"**Color:** {ALLOY_COLORS.get(result_name, '#CCCCCC')}")
-    if os.path.exists(result["image"]):
-        st.image(result["image"], caption=result_name, use_container_width=True)
+    if total_alloying > 100.0:
+        st.warning("Adjust the sliders to a valid composition to see a result.")
     else:
-        st.info(f"[Image coming soon: {result_name}]")
-    for property_name, property_value in result["properties"].items():
-        st.metric(property_name, property_value)
-    st.success(f"Typical production use: {result['use']}")
+        result_name = match_alloy(carbon, manganese, nickel, chromium, copper, vanadium)
+        result = ALLOYS[result_name]
+        color = ALLOY_COLORS[result_name]
 
+        st.markdown(
+            f"""<div style="background-color:{color}20; border-left:6px solid {color};
+            padding:12px 18px; border-radius:8px; margin-bottom:12px;">
+            <span style="font-size:22px; font-weight:600; color:{color};">{result_name}</span>
+            </div>""",
+            unsafe_allow_html=True,
+        )
+
+        img_col, crystal_col = st.columns(2)
+        with img_col:
+            if os.path.exists(result["image"]):
+                st.image(result["image"], caption="Microstructure", use_container_width=True)
+            else:
+                st.info("[Microstructure image coming soon]")
+        with crystal_col:
+            crystal_path = CRYSTAL_IMAGES[result_name]
+            if os.path.exists(crystal_path):
+                st.image(crystal_path, caption="Crystal structure", use_container_width=True)
+            else:
+                st.info("[Crystal structure image coming soon]")
+
+        for property_name, property_value in result["properties"].items():
+            st.metric(property_name, property_value)
+
+        st.success(f"Typical production use: {result['use']}")
+
+        with st.container(border=True):
+            st.markdown("**Why this structure gives it these properties**")
+            st.write(result["structure_note"])

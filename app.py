@@ -147,6 +147,36 @@ with left:
             "No real steel can exist like this — lower one or more sliders."
         )
 
+def find_implausible_combo(carbon, manganese, nickel, chromium, copper, vanadium):
+    if chromium >= 10.5 and nickel >= 6 and carbon > 0.15:
+        return (
+            "Real austenitic stainless steels keep carbon below about 0.15% — carbon reacts with "
+            "chromium to form chromium carbides, which strips chromium away from the protective "
+            "oxide layer and destroys corrosion resistance. High chromium + high nickel + high "
+            "carbon together is not a composition that exists as a commercial alloy."
+        )
+    if copper > 0.3 and chromium >= 10.5:
+        return (
+            "Copper's benefit (a stable, adherent rust patina) only matters in weathering steel, "
+            "which relies on moderate chromium, not high chromium. Once chromium is high enough to "
+            "form a passive stainless layer, the surface no longer rusts at all, so the copper's "
+            "patina-forming role becomes irrelevant — this combination doesn't correspond to any "
+            "real production alloy."
+        )
+    if vanadium > 0.2 and (nickel >= 6 or chromium >= 10.5):
+        return (
+            "Vanadium is used to refine grain size and form hard carbides in tool steels and HSLA "
+            "steels, not in nickel/chromium stainless grades. Combining significant vanadium with "
+            "high nickel or chromium doesn't match any standard commercial alloy family."
+        )
+    if manganese > 1.5 and (chromium >= 10.5 or nickel >= 6 or carbon >= 0.6):
+        return (
+            "Manganese above roughly 1.5% is typical of certain carbon or HSLA steels, but is not "
+            "combined with high chromium/nickel stainless grades or high-carbon tool steels in "
+            "standard alloy design — the alloying strategies don't overlap this way."
+        )
+    return None
+
 def match_alloy(carbon, manganese, nickel, chromium, copper, vanadium):
     if chromium >= 10.5 and nickel >= 6:
         return "Austenitic stainless (304/316)"
@@ -166,6 +196,10 @@ with right:
         result_name = match_alloy(carbon, manganese, nickel, chromium, copper, vanadium)
         result = ALLOYS[result_name]
         color = ALLOY_COLORS[result_name]
+
+                implausible_reason = find_implausible_combo(carbon, manganese, nickel, chromium, copper, vanadium)
+        if implausible_reason:
+            st.warning(f"⚠️ Unrealistic combination: {implausible_reason}")
 
         st.markdown(
             f"""<div style="background-color:{color}20; border-left:6px solid {color};

@@ -109,7 +109,7 @@ PRESETS = {
     "Custom": {"carbon": 0.2, "manganese": 0.5, "nickel": 0.0, "chromium": 0.0, "copper": 0.0, "vanadium": 0.0},
     "Construction beam": {"carbon": 0.2, "manganese": 0.6, "nickel": 0.0, "chromium": 0.0, "copper": 0.0, "vanadium": 0.0},
     "Car body panel": {"carbon": 0.1, "manganese": 1.0, "nickel": 0.0, "chromium": 0.0, "copper": 0.0, "vanadium": 0.1},
-    "Kitchen sink": {"carbon": 0.05, "manganese": 1.0, "nickel": 8.0, "chromium": 18.0, "copper": 0.0, "vanadium": 0.0},
+    "Surgical tools": {"carbon": 0.05, "manganese": 1.0, "nickel": 8.0, "chromium": 18.0, "copper": 0.0, "vanadium": 0.0},
     "Cutting tool": {"carbon": 1.0, "manganese": 0.3, "nickel": 0.0, "chromium": 4.0, "copper": 0.0, "vanadium": 0.2},
     "Outdoor structure": {"carbon": 0.1, "manganese": 0.5, "nickel": 0.0, "chromium": 0.5, "copper": 0.3, "vanadium": 0.0},
 }

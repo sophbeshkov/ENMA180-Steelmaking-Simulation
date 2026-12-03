@@ -195,7 +195,7 @@ with right:
         with use_icon_col:
             use_path = USE_IMAGES[result_name]
             if os.path.exists(use_path):
-                st.image(use_path, width=250)
+                st.image(use_path, width=500)
             else:
                 st.info("Icon coming soon")
         with use_text_col:

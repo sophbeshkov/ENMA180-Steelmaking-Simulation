@@ -89,6 +89,14 @@ CRYSTAL_IMAGES = {
     "Weathering steel (Corten)": "images/crystal_bcc.png",
 }
 
+USE_IMAGES = {
+    "Plain carbon / structural steel": "images/icon_ibeam.png",
+    "HSLA steel": "images/icon_carbody.png",
+    "Austenitic stainless (304/316)": "images/icon_sink.png",
+    "Tool steel": "images/icon_drillbit.png",
+    "Weathering steel (Corten)": "images/icon_bridge.png",
+}
+
 ALLOY_COLORS = {
     "Plain carbon / structural steel": "#6B7280",
     "HSLA steel": "#2563EB",
@@ -183,7 +191,15 @@ with right:
         for property_name, property_value in result["properties"].items():
             st.metric(property_name, property_value)
 
-        st.success(f"Typical production use: {result['use']}")
+        use_icon_col, use_text_col = st.columns([1, 3])
+        with use_icon_col:
+            use_path = USE_IMAGES[result_name]
+            if os.path.exists(use_path):
+                st.image(use_path, width=120)
+            else:
+                st.info("Icon coming soon")
+        with use_text_col:
+            st.success(f"Typical production use: {result['use']}")
 
         with st.container(border=True):
             st.markdown("**Why this structure gives it these properties**")

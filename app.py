@@ -197,7 +197,7 @@ with right:
         result = ALLOYS[result_name]
         color = ALLOY_COLORS[result_name]
 
-                implausible_reason = find_implausible_combo(carbon, manganese, nickel, chromium, copper, vanadium)
+        implausible_reason = find_implausible_combo(carbon, manganese, nickel, chromium, copper, vanadium)
         if implausible_reason:
             st.warning(f"⚠️ Unrealistic combination: {implausible_reason}")
 

@@ -30,7 +30,7 @@ ALLOYS = {
         "use": "Construction beams, rebar, general structural shapes",
         "structure_note": "A body-centered cubic (BCC) lattice of ferrite packs atoms loosely, "
                            "leaving room for dislocations to move easily. This is why plain carbon "
-                           "steel is soft and ductile rather than hard — the lamellar pearlite that "
+                           "steel is soft and ductile rather than hard. The lamellar pearlite that "
                            "forms alongside it adds some strength, but the dominant BCC ferrite keeps "
                            "the material easy to bend, weld, and shape into structural beams.",
     },
@@ -41,7 +41,7 @@ ALLOYS = {
         "structure_note": "HSLA steel keeps the same BCC ferrite lattice as plain carbon steel, but "
                            "tiny niobium/vanadium/titanium precipitates pin the grain boundaries during "
                            "cooling, forcing much finer grains. Smaller grains mean more grain-boundary "
-                           "area, which blocks dislocation movement more effectively — so the metal gets "
+                           "area, which blocks dislocation movement more effectively, so the metal gets "
                            "stronger per unit weight without needing more carbon, which is exactly why "
                            "it is used where strength-to-weight ratio matters, like car bodies.",
     },
@@ -114,7 +114,7 @@ PRESETS = {
     "Outdoor structure": {"carbon": 0.1, "manganese": 0.5, "nickel": 0.0, "chromium": 0.5, "copper": 0.3, "vanadium": 0.0},
 }
 
-st.subheader("Start from a target application (optional)")
+st.subheader("Start from a target application")
 preset_name = st.selectbox("Target use:", list(PRESETS.keys()))
 
 if "active_preset" not in st.session_state:

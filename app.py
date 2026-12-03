@@ -77,7 +77,7 @@ ALLOYS = {
                            "small amounts of copper, chromium, and phosphorus in solid solution cause "
                            "the surface rust layer to form a dense, adherent oxide (patina) instead of "
                            "flaking off like ordinary rust. That self-sealing patina is why it can be "
-                           "left unpainted outdoors for decades.",
+                           "left unpainted outdoors for decades because it slows deeper corrosion.",
     },
 }
 
@@ -139,7 +139,7 @@ with left:
     total_alloying = carbon + manganese + nickel + chromium + copper + vanadium
     iron = 100.0 - total_alloying
 
-    st.slider("Iron (%) — fills the remainder automatically", 0.0, 100.0, max(iron, 0.0), disabled=True)
+    st.slider("Iron (%): fills the remainder automatically", 0.0, 100.0, max(iron, 0.0), disabled=True)
 
     if total_alloying > 100.0:
         st.error(

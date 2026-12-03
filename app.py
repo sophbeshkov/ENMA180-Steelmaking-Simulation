@@ -150,7 +150,7 @@ with left:
 def find_implausible_combo(carbon, manganese, nickel, chromium, copper, vanadium):
     if chromium >= 10.5 and nickel >= 6 and carbon > 0.15:
         return (
-            "Real austenitic stainless steels keep carbon below about 0.15% — carbon reacts with "
+            "Real austenitic stainless steels keep carbon below about 0.15%. Carbon reacts with "
             "chromium to form chromium carbides, which strips chromium away from the protective "
             "oxide layer and destroys corrosion resistance. High chromium + high nickel + high "
             "carbon together is not a composition that exists as a commercial alloy."
@@ -160,7 +160,7 @@ def find_implausible_combo(carbon, manganese, nickel, chromium, copper, vanadium
             "Copper's benefit (a stable, adherent rust patina) only matters in weathering steel, "
             "which relies on moderate chromium, not high chromium. Once chromium is high enough to "
             "form a passive stainless layer, the surface no longer rusts at all, so the copper's "
-            "patina-forming role becomes irrelevant — this combination doesn't correspond to any "
+            "patina-forming role becomes irrelevant. This combination doesn't correspond to any "
             "real production alloy."
         )
     if vanadium > 0.2 and (nickel >= 6 or chromium >= 10.5):
@@ -173,7 +173,7 @@ def find_implausible_combo(carbon, manganese, nickel, chromium, copper, vanadium
         return (
             "Manganese above roughly 1.5% is typical of certain carbon or HSLA steels, but is not "
             "combined with high chromium/nickel stainless grades or high-carbon tool steels in "
-            "standard alloy design — the alloying strategies don't overlap this way."
+            "standard alloy design. The alloying strategies don't overlap this way."
         )
     return None
 
